@@ -27,14 +27,22 @@
 ## Sound
 E major, 108 bpm, light and bright; notification chimes in key, key ticks under typing, taps as clicks, swell as the geofence appears, success chime on auto check-in.
 
-## Voice-over version (42s)
-The final `brag.mp4` is the extended cut with narration. Voice: Kokoro TTS (`af_heart`), generated locally. Each scene's timeline was stretched to fit its line (entrances and transitions keep their original speed; only the hold in the middle of each scene slows down), the soundtrack was re-timed to match, and the music ducks under the voice. Some spellings below are written for the voice (phonetic), not for the screen.
+## Recruiter cut (36 s, no narration)
+The current `brag.mp4` is aimed at recruiters and hiring managers: the product story above, then an engineering segment and a "Built by" end card. No voice-over.
 
-| # | Time | Narration |
-|---|------|-----------|
-| 1 | 0.0–5.3s | Four o'clock. Piano class just started, and attendance is already marked. |
-| 2 | 5.3–11.3s | This is TrackTots: automatic class attendance for your kids, powered by geofencing. |
-| 3 | 11.3–17.7s | Add a class once: the schedule, the instructor, and a pin on the map with a geofence around it. |
-| 4 | 17.7–28.0s | Then it runs in the background. When you arrive within a hundred metres of class, during the check-in window, your child is marked present, and you get a notification. |
-| 5 | 28.0–36.0s | Every class ends up on the record, with a calendar, weekly trends, pickup reminders, and reports you can export and share. |
-| 6 | 36.0–41.8s | TrackTots. Never miss a class. It's open source on GitHub. |
+| Time | Segment |
+|------|---------|
+| 0–18.5 s | Product cut (scenes above) |
+| 18.5–30.1 s | **Under the hood**: architecture (Expo React Native UI → Background location task / Geofence check → Check-in window rule / Local notifications → WatermelonDB / CSV reports) → **Why it's built this way** (3 decisions) → **Stack & results** |
+| 30.1–32.5 s | Product outro |
+| 32.5–end | **Built by Monish Puttu**: Software engineer · full-stack, AI & ML systems · this project shows Mobile background processing, Offline-first data, Geolocation, React Native · github.com/monishputtu · monishputtu.com |
+
+Engineering decisions shown:
+1. **Offline-first on the device** — WatermelonDB on SQLite records attendance with no signal and no server, so a child's location never leaves the phone.
+2. **A background task, not polling** — Expo TaskManager gets location every minute or 50 m (a foreground service on Android) and decides in the background.
+3. **Rules that avoid false check-ins** — Geofence plus a ±15-minute window; every record stores auto vs manual and whether a parent verified it.
+
+Stack: Expo, React Native, TypeScript, WatermelonDB, SQLite, Expo Location, TaskManager, Notifications, Zustand, React Navigation
+Metrics: 100 m (default geofence (50 m – 5 km)); ±15 min (check-in window); 60 s (background update interval); 0 (backend servers needed)
+
+Sources for re-rendering are in `brag-output/src/` (composition, `tech.config.js`, `audio.json`); rebuild with the `project-showcase` skill's `recruiter_cut.py`.

@@ -1,0 +1,222 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="showcase/node_modules/@fontsource/inter/400.css">
+<link rel="stylesheet" href="showcase/node_modules/@fontsource/inter/500.css">
+<link rel="stylesheet" href="showcase/node_modules/@fontsource/inter/600.css">
+<link rel="stylesheet" href="showcase/node_modules/@fontsource/inter/700.css">
+<link rel="stylesheet" href="showcase/node_modules/@fontsource/inter/800.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--p:#3B82F6;--pv:#8B5CF6;--ok:#10B981;--warn:#F59E0B;--red:#EF4444;--g50:#F9FAFB;--g100:#F3F4F6;--g200:#E5E7EB;--g400:#9CA3AF;--g500:#6B7280;--g700:#374151;--g900:#111827}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#EAF1FE;font-family:'Inter',sans-serif;color:var(--g900);-webkit-font-smoothing:antialiased}
+.scene{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+.center{display:flex;align-items:center;justify-content:center;flex-direction:column}
+.bg{background:radial-gradient(1200px 700px at 70% 20%,#DBE7FE,transparent),radial-gradient(900px 600px at 10% 90%,#EDE7FE,transparent),#F4F7FD}
+.phone{position:absolute;width:420px;height:880px;border-radius:64px;background:#0B0F19;padding:14px;box-shadow:0 50px 100px rgba(30,58,138,.28)}
+.screen{position:relative;width:100%;height:100%;border-radius:52px;overflow:hidden;background:var(--g50)}
+.notch{position:absolute;left:50%;top:12px;width:120px;height:34px;margin-left:-60px;background:#0B0F19;border-radius:20px;z-index:5}
+.sb{height:54px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 34px 6px;font-size:15px;font-weight:600}
+.h1{font-size:108px;font-weight:800;letter-spacing:-.035em;line-height:1.02}
+.cap{font-size:34px;color:var(--g500);line-height:1.4}
+.notif{background:rgba(255,255,255,.9);border-radius:22px;padding:14px 16px;display:flex;gap:12px;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.appic{width:40px;height:40px;border-radius:10px;background:var(--p);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.lbl{font-size:13px;font-weight:600;color:var(--g700);margin-bottom:6px}
+.inp{background:#fff;border:1px solid var(--g200);border-radius:12px;padding:11px 14px;font-size:16px;min-height:44px}
+.chip{display:inline-block;padding:7px 14px;border-radius:999px;font-size:14px;font-weight:600;background:var(--g100);color:var(--g700);margin:0 6px 6px 0}
+.typing:after{content:'';display:inline-block;width:2px;height:1em;background:var(--p);margin-left:2px;vertical-align:-3px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;background:#fff;font-size:26px;font-weight:600;box-shadow:0 6px 20px rgba(30,58,138,.1)}
+.tag{font-size:24px;font-weight:700;color:var(--p);letter-spacing:.12em;text-transform:uppercase}
+.pcur{position:absolute;width:40px;height:40px;border-radius:50%;background:rgba(59,130,246,.25);border:3px solid rgba(59,130,246,.8);z-index:60;margin:-20px 0 0 -20px}
+</style></head>
+<body data-duration="21">
+
+<!-- S1 hook 0-3.5: lock-screen notification, for parents -->
+<div class="scene bg" data-scene="0,3.6" data-out="3.25,.3,fade">
+  <div class="abs" style="left:130px;top:280px;width:1080px">
+    <div class="tag" data-in="0.1,.4,up,20">For parents · 4:02 PM · Piano Lessons</div>
+    <div class="h1" style="margin-top:22px" data-in="0.2,.5,up,40">Class started.<br><span style="color:var(--p)">Attendance: done.</span></div>
+    <div class="cap" style="margin-top:30px" data-in="1.9,.45,up,20">And you, the parent, didn't tap a thing.</div>
+  </div>
+  <div class="phone" style="left:1250px;top:100px" data-in="0.05,.6,up,80">
+    <div class="screen" style="background:linear-gradient(170deg,#1E3A8A,#3B82F6 55%,#8B5CF6)">
+      <div class="notch"></div>
+      <div class="sb" style="color:#fff"><span>4:02</span><span>●●● ▮</span></div>
+      <div style="text-align:center;color:#fff;margin-top:40px"><div style="font-size:84px;font-weight:300;letter-spacing:-.02em">4:02</div><div style="font-size:18px;opacity:.85">Tuesday</div></div>
+      <div class="notif abs" style="left:16px;right:16px;top:300px" data-in="0.9,.5,down,60">
+        <div class="appic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:13px;color:var(--g500)"><b style="color:var(--g700)">TRACKTOTS</b><span>now</span></div><div style="font-size:16px;font-weight:700;margin-top:3px">Attendance Marked ✓</div><div style="font-size:15px;color:var(--g700);margin-top:2px">Aarav is now marked present for Piano Lessons</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S2 reveal 3.5-6.7 -->
+<div class="scene center" data-scene="3.5,6.85" data-in="3.5,.35,fade" data-out="6.5,.3,fade" style="background:linear-gradient(135deg,#1E40AF,#3B82F6 55%,#8B5CF6)">
+  <div class="abs" id="rings" style="left:50%;top:360px"></div>
+  <div style="display:flex;align-items:center;gap:30px;color:#fff;position:relative" data-in="3.6,.55,pop">
+    <div style="width:130px;height:130px;border-radius:34px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center"><svg width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></div>
+    <div style="font-size:150px;font-weight:800;letter-spacing:-.04em">TrackTots</div>
+  </div>
+  <div style="font-size:42px;color:rgba(255,255,255,.9);margin-top:36px;text-align:center;line-height:1.35;position:relative" data-in="4.1,.5,up,30">Built for busy parents: your kids' class attendance,<br>tracked automatically with geofencing.</div>
+</div>
+
+<!-- S3 add a class + map pin 6.7-10.8 -->
+<div class="scene bg" data-scene="6.7,10.95" data-in="6.7,.35,fade" data-out="10.65,.3,fade">
+  <div class="abs" style="left:150px;top:300px;width:820px">
+    <div class="tag" data-in="6.8,.4,up,20">Step 1</div>
+    <div class="h1" style="font-size:92px;margin-top:18px" data-in="6.85,.5,up,40">Add a class.<br><span style="color:var(--p)">Pin it once.</span></div>
+    <div class="cap" style="margin-top:28px" data-in="7.3,.45,up,20">Parents add each class once: schedule, instructor,<br>and a map pin with a 100 m geofence.</div>
+  </div>
+  <div class="phone" style="left:1060px;top:100px" data-in="6.8,.55,up,80">
+    <div class="screen">
+      <div class="notch"></div><div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+      <div style="padding:10px 20px"><div style="font-size:24px;font-weight:700;margin-bottom:14px">Add Class</div>
+        <div class="lbl">Class Name</div><div class="inp" style="margin-bottom:12px" data-type="7.4,14" data-text="Piano Lessons"></div>
+        <div class="lbl">Category</div>
+        <div style="margin-bottom:10px"><span class="chip" id="chipMusic">Music</span><span class="chip">Sports</span><span class="chip">Academic</span><span class="chip">Arts</span></div>
+        <div class="lbl">Color</div>
+        <div style="display:flex;gap:10px;margin-bottom:14px"><span style="width:30px;height:30px;border-radius:50%;background:#8B5CF6;box-shadow:0 0 0 3px #fff,0 0 0 5px #8B5CF6"></span><span style="width:30px;height:30px;border-radius:50%;background:#3B82F6"></span><span style="width:30px;height:30px;border-radius:50%;background:#10B981"></span><span style="width:30px;height:30px;border-radius:50%;background:#F97316"></span><span style="width:30px;height:30px;border-radius:50%;background:#EC4899"></span></div>
+        <div class="lbl">Location</div>
+        <div class="inp" style="display:flex;justify-content:space-between;color:var(--g500)"><span>Harmony Music School</span><span style="color:var(--p);font-weight:600" id="pickBtn">Pick on Map</span></div>
+      </div>
+      <div id="mapSheet" class="abs" style="left:0;right:0;top:0;bottom:0;background:#fff">
+        <div style="height:54px"></div>
+        <div style="padding:6px 20px 12px;font-size:22px;font-weight:700">Pick Location</div>
+        <svg width="392" height="560" viewBox="0 0 392 560" style="display:block">
+          <rect width="392" height="560" fill="#EEF2E6"/>
+          <path d="M-10 190 L410 150" stroke="#fff" stroke-width="26"/><path d="M-10 420 L410 400" stroke="#fff" stroke-width="22"/>
+          <path d="M120 -10 L150 570" stroke="#fff" stroke-width="22"/><path d="M300 -10 L280 570" stroke="#fff" stroke-width="18"/>
+          <rect x="170" y="200" width="90" height="70" fill="#D9D3C7" rx="4"/><rect x="20" y="220" width="80" height="120" fill="#D9D3C7" rx="4"/><rect x="170" y="300" width="90" height="80" fill="#C9E4C5" rx="6"/><rect x="310" y="20" width="70" height="110" fill="#D9D3C7" rx="4"/><rect x="20" y="20" width="85" height="140" fill="#C9E4C5" rx="6"/>
+          <circle id="geoCircle" cx="215" cy="280" r="0" fill="rgba(59,130,246,.2)" stroke="rgba(59,130,246,.6)" stroke-width="2"/>
+          <g id="pin" transform="translate(215 280)"><path d="M0 0 C-14 -18 -18 -26 -18 -34 A18 18 0 0 1 18 -34 C18 -26 14 -18 0 0Z" fill="#3B82F6" stroke="#fff" stroke-width="3"/><circle cx="0" cy="-34" r="6" fill="#fff"/></g>
+        </svg>
+        <div style="padding:14px 20px;font-size:14px;color:var(--g500)">Location Name</div>
+        <div style="margin:0 20px" class="inp">Harmony Music School</div>
+        <div id="confirmBtn" style="margin:14px 20px;background:var(--p);color:#fff;border-radius:12px;padding:14px;text-align:center;font-weight:600;font-size:17px">Confirm Location</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S4 geofence in action 10.8-15.0 -->
+<div class="scene bg" data-scene="10.8,15.15" data-in="10.8,.35,fade" data-out="14.85,.3,fade">
+  <div class="abs" style="left:110px;top:120px;width:720px">
+    <div class="tag" data-in="10.9,.4,up,20">Step 2 · automatic</div>
+    <div class="h1" style="font-size:84px;margin-top:18px" data-in="10.95,.5,up,40">Drop them off.<br><span style="color:var(--ok)">It's marked.</span></div>
+    <div style="margin-top:40px;display:flex;flex-direction:column;gap:20px">
+      <div class="pill" data-in="11.5,.4,up,20">📍 Background check every minute or 50 m</div>
+      <div class="pill" data-in="11.8,.4,up,20">⭕ Inside the 100 m geofence</div>
+      <div class="pill" data-in="12.1,.4,up,20">⏱ Within ±15 min of class start</div>
+    </div>
+  </div>
+  <div class="abs" style="left:880px;top:90px;width:940px;height:900px;border-radius:40px;overflow:hidden;box-shadow:0 40px 90px rgba(30,58,138,.2)" data-in="10.9,.55,left,80">
+    <svg width="940" height="900" viewBox="0 0 940 900">
+      <rect width="940" height="900" fill="#EEF2E6"/>
+      <path d="M-20 470 L960 430" stroke="#fff" stroke-width="54"/><path d="M-20 780 L960 760" stroke="#fff" stroke-width="40"/><path d="M330 -20 L370 920" stroke="#fff" stroke-width="44"/><path d="M760 -20 L730 920" stroke="#fff" stroke-width="36"/>
+      <rect x="420" y="250" width="200" height="140" fill="#D9D3C7" rx="8"/><rect x="60" y="60" width="200" height="330" fill="#C9E4C5" rx="10"/><rect x="420" y="520" width="220" height="190" fill="#D9D3C7" rx="8"/><rect x="800" y="60" width="120" height="330" fill="#D9D3C7" rx="8"/><rect x="60" y="540" width="200" height="180" fill="#D9D3C7" rx="8"/>
+      <circle id="fence" cx="520" cy="320" r="150" fill="rgba(59,130,246,.14)" stroke="#3B82F6" stroke-width="4" stroke-dasharray="14 10"/>
+      <text x="520" y="150" text-anchor="middle" font-size="26" font-weight="700" fill="#1D4ED8" font-family="Inter">100 m geofence</text>
+      <g transform="translate(520 320)"><path d="M0 0 C-20 -26 -26 -38 -26 -50 A26 26 0 0 1 26 -50 C26 -38 20 -26 0 0Z" fill="#8B5CF6" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-50" r="9" fill="#fff"/></g>
+      <text x="520" y="360" text-anchor="middle" font-size="22" font-weight="600" fill="#4B5563" font-family="Inter">Harmony Music School</text>
+      <path id="route" d="M-20 780 L200 772 L352 766 L360 600 L350 470 L420 448 L500 440" fill="none" stroke="rgba(59,130,246,.35)" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 16"/>
+      <g id="car"><circle r="22" fill="rgba(59,130,246,.25)"/><circle r="12" fill="#3B82F6" stroke="#fff" stroke-width="4"/></g>
+    </svg>
+    <div class="notif abs" style="left:190px;right:190px;top:620px" data-in="13.35,.45,up,60">
+      <div class="appic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <div style="flex:1"><div style="font-size:18px;font-weight:700">Attendance Marked ✓</div><div style="font-size:17px;color:var(--g700)">Aarav is now marked present for Piano Lessons</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- S5 dashboard + reports 15.0-18.5 -->
+<div class="scene bg" data-scene="15.0,18.65" data-in="15.0,.35,fade" data-out="18.35,.3,fade">
+  <div class="abs" style="left:110px;top:230px;width:640px">
+    <div class="tag" data-in="15.1,.4,up,20">Step 3</div>
+    <div class="h1" style="font-size:80px;margin-top:18px" data-in="15.15,.5,up,40">Every class,<br><span style="color:var(--pv)">on the record.</span></div>
+    <div class="cap" style="margin-top:26px" data-in="15.5,.45,up,20">One place for parents: calendar, weekly trends, pickup reminders, and reports to share.</div>
+    <div style="font-size:18px;color:var(--g400);margin-top:40px">Sample data shown</div>
+  </div>
+  <div class="phone" style="left:800px;top:100px" data-in="15.1,.55,up,80">
+    <div class="screen">
+      <div style="background:var(--p);color:#fff;padding:0 22px 26px;border-radius:0 0 28px 28px">
+        <div class="notch"></div><div class="sb" style="padding:0 12px 6px"><span>5:10</span><span>●●● ▮</span></div>
+        <div style="font-size:15px;opacity:.85;margin-top:10px">Welcome back!</div>
+        <div style="font-size:26px;font-weight:700;margin-top:4px">Track Your Kids' Classes</div>
+      </div>
+      <div style="padding:16px 18px">
+        <div style="font-size:18px;font-weight:600;margin-bottom:10px">Attendance Overview</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="card"><div style="font-size:24px;font-weight:700;color:var(--p)" data-count="15.6,1,4">0</div><div style="font-size:13px;color:var(--g500)">This Week</div></div>
+          <div class="card"><div style="font-size:24px;font-weight:700;color:var(--pv)" data-count="15.7,1,15">0</div><div style="font-size:13px;color:var(--g500)">This Month</div></div>
+          <div class="card"><div style="font-size:24px;font-weight:700;color:var(--ok)" data-count="15.8,1,94,0,,%">0</div><div style="font-size:13px;color:var(--g500)">Overall Rate</div></div>
+          <div class="card"><div style="font-size:24px;font-weight:700;color:var(--warn)" data-count="15.9,1,48">0</div><div style="font-size:13px;color:var(--g500)">Classes Attended</div></div>
+        </div>
+        <div style="font-size:18px;font-weight:600;margin:16px 0 10px">Today's Schedule</div>
+        <div class="card" style="display:flex;gap:12px;align-items:center;border-left:5px solid #8B5CF6"><div style="flex:1"><div style="font-weight:600">Piano Lessons</div><div style="font-size:13px;color:var(--g500)">Aarav · 4:00 – 5:00 PM</div></div><span style="background:#D1FAE5;color:#047857;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px">Present</span></div>
+        <div class="card" style="display:flex;gap:12px;align-items:center;border-left:5px solid #10B981;margin-top:10px"><div style="flex:1"><div style="font-weight:600">Football Practice</div><div style="font-size:13px;color:var(--g500)">Aarav · 6:00 – 7:00 PM</div></div><span style="background:var(--g100);color:var(--g500);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px">Upcoming</span></div>
+        <div style="font-size:18px;font-weight:600;margin:16px 0 10px">Quick Actions</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="card" style="text-align:center;font-size:14px;font-weight:600;color:var(--p)">＋ Add Child</div>
+          <div class="card" style="text-align:center;font-size:14px;font-weight:600;color:var(--p)">＋ Add Class</div>
+          <div class="card" style="text-align:center;font-size:14px;font-weight:600;color:var(--p)">📅 View Calendar</div>
+          <div class="card" style="text-align:center;font-size:14px;font-weight:600;color:var(--p)">📊 View Reports</div>
+        </div>
+      </div>
+      <div class="notif abs" style="left:12px;right:12px;top:14px;z-index:9" data-in="16.9,.4,down,60" data-out="18.1,.3,fade">
+        <div class="appic">🏫</div><div style="flex:1"><div style="font-size:15px;font-weight:700">Pickup Reminder 🏫</div><div style="font-size:14px;color:var(--g700)">Time to pick up from Piano Lessons!</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="phone" style="left:1300px;top:100px" data-in="15.3,.55,up,80">
+    <div class="screen">
+      <div class="notch"></div><div class="sb"><span>5:10</span><span>●●● ▮</span></div>
+      <div style="padding:10px 18px"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:26px;font-weight:700">Reports</div><span style="background:var(--p);color:#fff;font-size:14px;font-weight:600;padding:8px 14px;border-radius:10px">Export</span></div>
+        <div style="display:flex;gap:8px;margin:14px 0"><span class="chip" style="background:var(--p);color:#fff">This Month</span><span class="chip">Last Month</span><span class="chip">This Year</span></div>
+        <div class="card"><div style="font-size:16px;font-weight:600;margin-bottom:10px">Weekly Trend</div>
+          <div style="display:flex;align-items:flex-end;gap:14px;height:180px;padding:0 6px" id="bars"></div>
+          <div style="display:flex;justify-content:space-around;font-size:12px;color:var(--g500);margin-top:6px"><span>W1</span><span>W2</span><span>W3</span><span>W4</span></div></div>
+        <div class="card" style="margin-top:12px"><div style="font-size:16px;font-weight:600;margin-bottom:10px">Attendance by Class</div>
+          <div style="font-size:14px;display:flex;justify-content:space-between"><span>🎹 Piano Lessons</span><b style="color:var(--ok)">100%</b></div>
+          <div style="height:8px;border-radius:4px;background:var(--g100);margin:6px 0 12px"><div style="width:100%;height:8px;border-radius:4px;background:#8B5CF6"></div></div>
+          <div style="font-size:14px;display:flex;justify-content:space-between"><span>⚽ Football Practice</span><b style="color:var(--ok)">88%</b></div>
+          <div style="height:8px;border-radius:4px;background:var(--g100);margin-top:6px"><div style="width:88%;height:8px;border-radius:4px;background:#10B981"></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S6 outro 18.5-21 -->
+<div class="scene center" data-scene="18.5,21" data-in="18.5,.35,fade" style="background:linear-gradient(135deg,#1E40AF,#3B82F6 55%,#8B5CF6);color:#fff">
+  <div style="width:120px;height:120px;border-radius:32px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center" data-in="18.6,.5,pop"><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></div>
+  <div style="font-size:124px;font-weight:800;letter-spacing:-.04em;margin-top:28px" data-in="18.75,.5,up,30">Never miss a class.</div>
+  <div style="font-size:40px;font-weight:600;margin-top:10px;opacity:.95" data-in="18.9,.45,up,20">Peace of mind for parents.</div>
+  <div style="margin-top:34px;font-size:32px;font-weight:600;padding:14px 36px;border-radius:999px;background:#fff;color:#1D4ED8" data-in="19.2,.45,up,20">github.com/MonishPuttu/TrackTots</div>
+</div>
+
+<div class="pcur" id="tap" style="display:none"></div>
+<script src="showcase/engine.js"></script>
+<script>
+const {clamp,lerp,ease}=B;
+const rings=document.getElementById('rings');
+for(let i=0;i<3;i++){const r=document.createElement('div');r.style.cssText='position:absolute;border:3px solid rgba(255,255,255,.35);border-radius:50%';rings.appendChild(r);}
+const bars=document.getElementById('bars');const BV=[3,4,4,5];
+BV.forEach(()=>{const b=document.createElement('div');b.style.cssText='flex:1;border-radius:8px 8px 0 0;background:linear-gradient(#60A5FA,#3B82F6)';bars.appendChild(b);});
+const route=document.getElementById('route');const RL=route.getTotalLength();const car=document.getElementById('car');
+function tapAt(t,tc,x,y){return Math.abs(t-tc)<0.35?[x,y,1-Math.abs(t-tc)/0.35]:null;}
+window.onFrame=t=>{
+  [...rings.children].forEach((r,i)=>{const ph=((t*0.5+i/3)%1);const s=200+ph*900;r.style.width=r.style.height=s+'px';r.style.left=r.style.top=(-s/2)+'px';r.style.opacity=(1-ph)*0.8;});
+  document.getElementById('chipMusic').style.cssText=t>8.3?'background:#8B5CF6;color:#fff':'';
+  const ms=document.getElementById('mapSheet');const k=ease.out(clamp((t-8.9)/0.45));ms.style.transform=`translateY(${(1-k)*100}%)`;
+  document.getElementById('geoCircle').setAttribute('r',ease.back(clamp((t-9.5)/0.5))*70);
+  const pinDrop=ease.out(clamp((t-9.3)/0.35));document.getElementById('pin').setAttribute('transform',`translate(215 ${280-(1-pinDrop)*60})`);
+  document.getElementById('confirmBtn').style.transform=`scale(${1-0.05*Math.exp(-Math.pow((t-10.3)/0.08,2))})`;
+  const ck=ease.inout(clamp((t-11.2)/2.0));const pt=route.getPointAtLength(RL*ck);car.setAttribute('transform',`translate(${pt.x} ${pt.y})`);
+  const inside=ck>=0.97;const f=document.getElementById('fence');f.setAttribute('fill',inside?'rgba(16,185,129,.18)':'rgba(59,130,246,.14)');f.setAttribute('stroke',inside?'#10B981':'#3B82F6');
+  [...bars.children].forEach((b,i)=>{b.style.height=(BV[i]/5*170*ease.out(clamp((t-15.7-i*0.1)/0.6)))+'px';});
+  const tap=document.getElementById('tap');const p=tapAt(t,8.3,1125,335)||tapAt(t,8.8,1392,476)||tapAt(t,10.3,1269,897);
+  if(p){tap.style.display='block';tap.style.left=p[0]+'px';tap.style.top=p[1]+'px';tap.style.opacity=p[2];tap.style.transform=`scale(${1.3-0.3*p[2]})`;}else tap.style.display='none';
+};
+</script>
+</body></html>
